@@ -1,0 +1,189 @@
+openapi: 3.0.0
+info:
+  title: Stock Trading Platform API
+  description: Modular monolithic Node.js backend for stock trading simulation
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+    description: Local server
+paths:
+  /api/v1/instruments:
+    get:
+      summary: Get list of tradable instruments
+      tags:
+        - Instruments
+      responses:
+        '200':
+          description: List of instruments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Instrument'
+  
+  /api/v1/orders:
+    post:
+      summary: Place a new order
+      tags:
+        - Orders
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlaceOrderRequest'
+      responses:
+        '201':
+          description: Order created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+        '400':
+          description: Invalid input
+
+  /api/v1/orders/{orderId}:
+    get:
+      summary: Get order status
+      tags:
+        - Orders
+      parameters:
+        - in: path
+          name: orderId
+          schema:
+            type: string
+          required: true
+          description: ID of the order
+      responses:
+        '200':
+          description: Order details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+        '404':
+          description: Order not found
+
+  /api/v1/trades:
+    get:
+      summary: Get executed trades
+      tags:
+        - Trades
+      responses:
+        '200':
+          description: List of trades
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Trade'
+
+  /api/v1/portfolio:
+    get:
+      summary: Get user portfolio
+      tags:
+        - Portfolio
+      responses:
+        '200':
+          description: User portfolio
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PortfolioPosition'
+
+components:
+  schemas:
+    Instrument:
+      type: object
+      properties:
+        symbol:
+          type: string
+        exchange:
+          type: string
+        instrumentType:
+          type: string
+        lastTradedPrice:
+          type: number
+
+    PlaceOrderRequest:
+      type: object
+      required:
+        - symbol
+        - side
+        - orderType
+        - quantity
+      properties:
+        symbol:
+          type: string
+        side:
+          type: string
+          enum: [BUY, SELL]
+        orderType:
+          type: string
+          enum: [MARKET, LIMIT]
+        quantity:
+          type: integer
+          minimum: 1
+        price:
+          type: number
+          description: Required for LIMIT orders
+
+    OrderResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        symbol:
+          type: string
+        side:
+          type: string
+        orderType:
+          type: string
+        quantity:
+          type: integer
+        price:
+          type: number
+        status:
+          type: string
+        filledQuantity:
+          type: integer
+        timestamp:
+          type: string
+          format: date-time
+        message:
+            type: string
+
+    Trade:
+      type: object
+      properties:
+        id:
+          type: string
+        orderId:
+          type: string
+        symbol:
+          type: string
+        side:
+          type: string
+        quantity:
+          type: integer
+        price:
+          type: number
+        timestamp:
+          type: string
+          format: date-time
+
+    PortfolioPosition:
+      type: object
+      properties:
+        symbol:
+          type: string
+        quantity:
+          type: integer
+        averagePrice:
+          type: number
+        currentValue:
+          type: number

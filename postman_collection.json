@@ -1,0 +1,169 @@
+{
+    "info": {
+        "_postman_id": "b8a8c8e1-5e8a-4d3b-9a8d-123456789abc",
+        "name": "Stock Trading Platform API",
+        "description": "Collection to test the Modular Monolithic Stock Trading Backend",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Get Instruments",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/api/v1/instruments",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api",
+                        "v1",
+                        "instruments"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "2. Place Market Order (BUY AAPL)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "var jsonData = pm.response.json();",
+                            "pm.environment.set(\"orderId\", jsonData.id);"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"symbol\": \"AAPL\",\n    \"side\": \"BUY\",\n    \"orderType\": \"MARKET\",\n    \"quantity\": 10\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/v1/orders",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api",
+                        "v1",
+                        "orders"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "3. Get Order Status",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/api/v1/orders/{{orderId}}",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api",
+                        "v1",
+                        "orders",
+                        "{{orderId}}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "4. Get Trades",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/api/v1/trades",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api",
+                        "v1",
+                        "trades"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "5. Get Portfolio",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/api/v1/portfolio",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api",
+                        "v1",
+                        "portfolio"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "6. Place Limit Order (Optional)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"symbol\": \"GOOGL\",\n    \"side\": \"BUY\",\n    \"orderType\": \"LIMIT\",\n    \"quantity\": 5,\n    \"price\": 2500.00\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/v1/orders",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api",
+                        "v1",
+                        "orders"
+                    ]
+                }
+            },
+            "response": []
+        }
+    ]
+}
