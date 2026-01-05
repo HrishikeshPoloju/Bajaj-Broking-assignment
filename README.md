@@ -87,3 +87,6 @@ await sdk.placeOrder({
 - **Jest/Supertest**: Testing framework.
 - **Joi**: Request validation.
 - **Swagger UI**: API documentation.
+
+- <img width="672" height="114" alt="image" src="https://github.com/user-attachments/assets/ba402915-3340-4626-b4db-507e18cbe9d4" />
+
